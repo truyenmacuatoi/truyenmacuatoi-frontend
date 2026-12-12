@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="fog" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#26252a"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .93 0 0 0 0 .92 0 0 0 0 .89 0 0 0 .07 0"/></filter>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0b0b0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0b0c" stop-opacity=".9"/></linearGradient>
+</defs>
+<rect width="800" height="520" fill="url(#fog)"/>
+<circle cx="400" cy="230" r="70" fill="#2a2823" opacity=".45"/><path d="M0 470 Q200 430 400 470 T800 460 L800 520 L0 520 Z" fill="#101012"/>
+<rect width="800" height="520" fill="url(#mist)"/>
+<rect width="800" height="520" filter="url(#grain)"/>
+</svg>

@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Quy định cộng đồng" };
+
+const RULES = [
+  {
+    id: "tinh-chan-thuc",
+    label: "Tính chân thực",
+    title: "Trải nghiệm có thật",
+    body: "Câu chuyện phải là trải nghiệm có thật của bạn hoặc người bạn quen, không sao chép từ nơi khác.",
+  },
+  {
+    id: "bao-ve-nguoi-that",
+    label: "Bảo vệ người thật",
+    title: "Ẩn danh trước khi xuất bản",
+    body: "Biên tập viên sẽ đổi toàn bộ tên người, địa danh, số nhà, trường học, bệnh viện và chi tiết nhận dạng trước khi đăng. Bản gốc được lưu riêng tư và không công khai.",
+  },
+  {
+    id: "gioi-han-noi-dung",
+    label: "Giới hạn nội dung",
+    title: "Tôn trọng và chừng mực",
+    body: "Không đăng nội dung máu me quá mức, xúc phạm tôn giáo, tín ngưỡng, người đã khuất, hoặc vu khống cá nhân hay tổ chức.",
+  },
+  {
+    id: "quyen-bien-tap",
+    label: "Quyền biên tập",
+    title: "Rà soát trước khi đăng",
+    body: "Biên tập viên có quyền chỉnh sửa chính tả, độ dài, trình bày nhưng không thay đổi nội dung chính; truyện có thể bị từ chối.",
+  },
+  {
+    id: "ban-quyen",
+    label: "Bản quyền & Gỡ bài",
+    title: "Quyền của tác giả",
+    body: "Bạn giữ quyền tác giả và cho phép trang đăng tải câu chuyện; bạn có thể yêu cầu gỡ bài bất cứ lúc nào.",
+  },
+  {
+    id: "bao-cao",
+    label: "Báo cáo nội dung",
+    title: "Phản hồi từ người liên quan",
+    body: "Nếu một câu chuyện ảnh hưởng đến bạn hoặc người thân, hãy liên hệ ban biên tập để chúng tôi xem xét và gỡ bài khi cần.",
+  },
+];
+
+export default function GuidelinesPage() {
+  return (
+    <div className="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-section">
+      <aside className="hidden lg:block">
+        <nav aria-label="Mục lục" className="sticky top-28 flex flex-col gap-gutter-sm">
+          <span className="font-label text-label-sm uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Mục lục</span>
+          {RULES.map((rule, i) => (
+            <a key={rule.id} href={`#${rule.id}`} className="font-label text-label-md text-on-surface-variant hover:text-on-surface">
+              0{i + 1} — {rule.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      <div className="max-w-2xl flex flex-col gap-section">
+        <header className="flex flex-col gap-gutter-md">
+          <h1 className="font-display text-display-lg-mobile md:text-display-lg">Quy định cộng đồng</h1>
+          <p className="font-body text-body-lg text-on-surface-variant">
+            Nguyên tắc chia sẻ và biên tập nhằm giữ sự tôn trọng cho người kể lẫn người liên quan.
+          </p>
+        </header>
+
+        {RULES.map((rule, i) => (
+          <section key={rule.id} id={rule.id} className="scroll-mt-28 border-t border-outline pt-gutter-lg flex flex-col gap-gutter-sm">
+            <span className="font-label text-label-md uppercase tracking-widest text-on-surface-variant">
+              0{i + 1} — {rule.label}
+            </span>
+            <h2 className="font-headline text-headline-md">{rule.title}</h2>
+            <p className="font-body text-body-md text-on-surface-variant">{rule.body}</p>
+          </section>
+        ))}
+
+        <div className="flex flex-wrap gap-gutter-md">
+          <Link
+            href="/gui-truyen"
+            className="min-h-[48px] px-gutter-xl inline-flex items-center bg-primary text-on-primary font-label text-label-md uppercase tracking-widest rounded-sm"
+          >
+            Tôi đã hiểu, gửi câu chuyện
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

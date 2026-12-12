@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/* Midnight Editorial design system (design/stitch_truy_n_ma_c_a_b_n/truy_n_ma_c_a_b_n_design_system.md) */
+@theme {
+  --color-surface: #0b0b0c;
+  --color-surface-container: #141416;
+  --color-surface-container-high: #1c1c1f;
+  --color-on-surface: #edeae4;
+  --color-on-surface-variant: #b3aea6;
+  --color-outline: #2a2a2d;
+  --color-primary: #edeae4;
+  --color-on-primary: #0b0b0c;
+  --color-accent: #8c2f2f;
+  --color-on-accent: #edeae4;
+  --color-error: #e06e6b;
+  --color-on-error: #0b0b0c;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-headline: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-lora), "Lora", Georgia, serif;
+  --font-label: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 500;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 500;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg--letter-spacing: -0.4px;
+  --text-headline-lg--font-weight: 500;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--font-weight: 500;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 500;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 26px;
+  --text-headline-sm--font-weight: 500;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 32px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 27px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 1.5px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 1.4px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 1.6px;
+  --text-label-sm--font-weight: 500;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 20px;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-surface text-on-surface antialiased font-body;
+  }
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-on-surface);
+    outline-offset: 2px;
+  }
+}
+
+@utility film-grain {
+  background-image: repeating-radial-gradient(circle at 0 0, rgba(237, 234, 228, 0.03) 0, rgba(11, 11, 12, 0.04) 2px);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Long-form story body: sanitized HTML from the editor */
+.story-prose {
+  font-family: var(--font-body);
+  font-size: var(--reader-size, 18px);
+  line-height: var(--reader-leading, 1.8);
+  color: var(--color-on-surface);
+}
+.story-prose p {
+  margin: 0 0 1.4em;
+}
+.story-prose h2 {
+  font-family: var(--font-headline);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 500;
+  margin: 1.6em 0 0.6em;
+}
+.story-prose h3 {
+  font-family: var(--font-headline);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  margin: 1.4em 0 0.5em;
+}
+.story-prose blockquote {
+  border-left: 1px solid var(--color-accent);
+  padding-left: 1.2em;
+  margin: 1.6em 0;
+  color: var(--color-on-surface-variant);
+  font-style: italic;
+}
+.story-prose img {
+  width: 100%;
+  height: auto;
+  margin: 2em 0;
+  filter: grayscale(1) contrast(1.1);
+  border: 1px solid var(--color-outline);
+}
+.story-prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story-prose u {
+  text-underline-offset: 4px;
+}
+.story-prose ul,
+.story-prose ol {
+  margin: 0 0 1.4em 1.4em;
+}
+.story-prose ul {
+  list-style: disc;
+}
+.story-prose ol {
+  list-style: decimal;
+}
+.story-prose hr {
+  border: 0;
+  text-align: center;
+  margin: 2.4em 0;
+}
+.story-prose hr::after {
+  content: "· · ·";
+  color: var(--color-on-surface-variant);
+  letter-spacing: 0.6em;
+}
+
+/* Loading sweep (design: hi_u_ng_loading_truy_n_ma_c_a_b_n.html) */
+@keyframes editorial-sweep {
+  0% {
+    transform: translateX(-35%) scaleX(0.18);
+  }
+  45% {
+    transform: translateX(35%) scaleX(0.45);
+  }
+  100% {
+    transform: translateX(115%) scaleX(0.22);
+  }
+}
+.loading-sweep-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  animation: editorial-sweep 1.7s var(--ease-editorial) infinite;
+}
+.top-progress {
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+.top-progress[data-active="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-sweep-bar {
+    animation: none;
+    width: 38%;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Quick view: sheet slides up on phones, modal fades in on larger screens. */
+@keyframes quickview-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes quickview-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes quickview-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.quickview-panel {
+  animation: quickview-up 320ms var(--ease-editorial);
+  transition: transform 200ms var(--ease-editorial);
+}
+.quickview-fade {
+  animation: quickview-fade 200ms ease-out;
+}
+@media (min-width: 768px) {
+  .quickview-panel {
+    animation: quickview-in 240ms var(--ease-editorial);
+  }
+}

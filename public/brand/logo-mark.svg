@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 300" role="img" aria-label="Truyện Ma Của Bạn">
+  <g stroke="#edeae4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M42 288V10h154v278"/>
+    <path d="M60 288V28h118v260"/>
+    <path d="M42 10l18 18M196 10l-18 18"/>
+    <path d="M60 28l110 25v209l-36 8.5M100 278.5L60 288"/>
+    <path d="M100 288V161l30 9.7q4 1.3 4 5.3v112"/>
+    <path d="M117 140v25"/>
+    <path d="M110 152c-12-10-12-33 7-64c19 31 19 54 7 64"/>
+    <path d="M14 288h196"/>
+  </g>
+  <g fill="#8c2f2f">
+    <path d="M117 57q4 8 0 18q-4-10 0-18z"/>
+    <path d="M144 73q-1 10-9 15q1-10 9-15z"/>
+  </g>
+</svg>

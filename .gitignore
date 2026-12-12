@@ -1,0 +1,22 @@
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs, IDE, OS
+*.log
+npm-debug.log*
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
