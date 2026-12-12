@@ -150,7 +150,7 @@ export function SubmitForm() {
     setFormError(null);
     if (!validate()) return;
     if (turnstileEnabled && !captcha) {
-      setFormError("Vui lòng chờ bước xác nhận chống spam hoàn tất.");
+      setFormError("Đang kiểm tra chống spam, vui lòng bấm lại sau vài giây.");
       return;
     }
     const data = {

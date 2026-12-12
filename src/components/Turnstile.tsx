@@ -55,7 +55,7 @@ interface TurnstileProps {
   onError?: (message: string) => void;
 }
 
-/** Cloudflare Turnstile check. Renders nothing when NEXT_PUBLIC_TURNSTILE_SITE_KEY is empty. */
+/** Cloudflare Turnstile check, normally invisible. Renders nothing when NEXT_PUBLIC_TURNSTILE_SITE_KEY is empty. */
 export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(function Turnstile({ onToken, onError }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
@@ -79,6 +79,9 @@ export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(function Tu
           sitekey: SITE_KEY,
           theme: "dark",
           language: "vi",
+          // Invisible for most readers: Cloudflare shows the box only when it really needs a click.
+          appearance: "interaction-only",
+          size: "flexible",
           callback: (token: string) => callbacks.current.onToken(token),
           "expired-callback": () => callbacks.current.onToken(null),
           "error-callback": () => {
@@ -96,7 +99,8 @@ export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(function Tu
   }, []);
 
   if (!turnstileEnabled) return null;
-  return <div ref={container} className="min-h-[65px]" />;
+  // No reserved space: the box only appears (full width of the form) when a challenge is needed.
+  return <div ref={container} className="w-full empty:hidden [&_iframe]:!w-full" />;
 });
 
 /** Headers carrying the token, for api() calls. */

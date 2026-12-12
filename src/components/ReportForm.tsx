@@ -30,7 +30,7 @@ export function ReportForm({ slug }: { slug: string }) {
     e.preventDefault();
     setError(null);
     if (turnstileEnabled && !captcha) {
-      setError("Vui lòng chờ bước xác nhận chống spam hoàn tất.");
+      setError("Đang kiểm tra chống spam, vui lòng bấm lại sau vài giây.");
       return;
     }
     setSending(true);

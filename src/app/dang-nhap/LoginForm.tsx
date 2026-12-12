@@ -57,7 +57,7 @@ export function LoginForm() {
         onSignedIn(data);
       } else {
         if (turnstileEnabled && !captcha) {
-          setMessage("Vui lòng chờ bước xác nhận chống spam hoàn tất.");
+          setMessage("Đang kiểm tra chống spam, vui lòng bấm lại sau vài giây.");
           return;
         }
         await api<OtpIssue>("/api/auth/register", {
