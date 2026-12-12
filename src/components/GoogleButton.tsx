@@ -74,7 +74,8 @@ export function GoogleButton({ onSignedIn }: { onSignedIn: (user: User) => void 
           shape: "rectangular",
           text: "continue_with",
           locale: "vi",
-          width: holder.current.offsetWidth || 320,
+          // Google allows 200 to 400 px; fill the form column up to that.
+          width: Math.max(200, Math.min(400, holder.current.offsetWidth || 320)),
         });
       })
       .catch(() => setError("Không tải được nút đăng nhập Google."));
@@ -98,7 +99,9 @@ export function GoogleButton({ onSignedIn }: { onSignedIn: (user: User) => void 
 
   return (
     <div className="flex flex-col gap-gutter-xs">
-      <div ref={holder} className="w-full min-h-[44px] flex justify-center" />
+      {/* The page uses color-scheme: dark; Google's iframe is light, and a mismatch makes the browser
+          paint an opaque white box behind it. "light" here keeps the iframe transparent. */}
+      <div ref={holder} style={{ colorScheme: "light" }} className="w-full min-h-[44px] flex justify-center" />
       {error && <p className="font-body text-body-sm text-error">{error}</p>}
     </div>
   );
