@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { AuthorAvatar, TrustedBadge } from "@/components/AuthorAvatar";
+import { EntertainmentNote } from "@/components/EntertainmentNote";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ReaderTools } from "@/components/ReaderTools";
 import { ReportForm } from "@/components/ReportForm";
 import { serverGet } from "@/lib/server-api";
-import { authorOf, coverFor, formatDate } from "@/lib/format";
+import { coverFor, formatDate, senderOf } from "@/lib/format";
 import type { PageResponse, StoryDetail, StorySummary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
   const related = await serverGet<PageResponse<StorySummary>>(
     `/api/stories?category=${encodeURIComponent(story.category.slug)}&size=4`,
   );
-  const author = authorOf(story);
   const more = (related?.items ?? []).filter((s) => s.id !== story.id).slice(0, 3);
 
   return (
@@ -56,23 +55,12 @@ export default async function StoryPage({ params }: StoryPageProps) {
           </div>
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-balance">{story.title}</h1>
           <div className="flex flex-wrap items-center gap-x-gutter-xs gap-y-1 font-label text-label-md text-on-surface-variant">
-            {author.linkable ? (
-              <Link
-                href={`/u/${author.username}`}
-                className="inline-flex items-center gap-gutter-xs text-on-surface/85 hover:text-on-surface hover:underline underline-offset-2"
-              >
-                <AuthorAvatar name={author.displayName} />
-                <span>Kể bởi @{author.username}</span>
-              </Link>
-            ) : (
-              <span className="inline-flex items-center gap-gutter-xs text-on-surface/85">
-                <AuthorAvatar name={author.displayName} />
-                <span>Kể bởi @{author.username}</span>
-              </span>
-            )}
-            {author.trustedTeller && <TrustedBadge />}
+            <span>
+              Bạn đọc <span className="text-on-surface/85">{senderOf(story)}</span> gửi
+            </span>
             <span>· đăng ngày {formatDate(story.publishedAt)} · {story.readingMinutes} phút đọc</span>
           </div>
+          <EntertainmentNote />
           {story.namesChanged && (
             <div>
               <PrivacyBadge />
@@ -111,7 +99,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
                 <Link href={`/truyen/${s.slug}`} className="group block">
                   <h3 className="font-headline text-headline-sm group-hover:underline underline-offset-4">{s.title}</h3>
                   <p className="mt-gutter-xs font-label text-label-sm uppercase tracking-widest text-on-surface-variant">
-                    @{authorOf(s).username} · {s.readingMinutes} phút đọc
+                    Bạn đọc {senderOf(s)} gửi · {s.readingMinutes} phút đọc
                   </p>
                 </Link>
               </li>

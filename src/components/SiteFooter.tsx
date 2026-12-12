@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/Logo";
+import { EntertainmentNote } from "@/components/EntertainmentNote";
 
 export function SiteFooter() {
   const host = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/^https?:\/\//, "");
@@ -13,11 +14,15 @@ export function SiteFooter() {
             <p className="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">
               {host ? `${host} · ` : ""}Lưu giữ những câu chuyện có thật
             </p>
+            <EntertainmentNote className="max-w-md" />
           </div>
         </div>
         <nav className="flex flex-wrap gap-gutter-lg font-label text-label-sm uppercase tracking-widest text-on-surface-variant">
           <Link href="/quy-dinh" className="hover:text-on-surface">
             Quy định cộng đồng
+          </Link>
+          <Link href="/chinh-sach-rieng-tu" className="hover:text-on-surface">
+            Quyền riêng tư
           </Link>
           <Link href="/gui-truyen" className="hover:text-on-surface">
             Gửi câu chuyện

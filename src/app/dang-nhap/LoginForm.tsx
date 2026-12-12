@@ -158,6 +158,15 @@ export function LoginForm() {
           </Link>
         )}
         {mode === "register" && <Turnstile ref={captchaRef} onToken={setCaptcha} onError={setMessage} />}
+        {mode === "register" && (
+          <p className="font-body text-body-sm text-on-surface-variant">
+            Tài khoản chỉ dùng để gửi truyện và theo dõi trạng thái duyệt, không được công khai. Xem{" "}
+            <Link href="/chinh-sach-rieng-tu" className="text-on-surface underline underline-offset-4">
+              Chính sách quyền riêng tư
+            </Link>
+            .
+          </p>
+        )}
         <PrimaryButton type="submit" loading={loading}>
           {mode === "login" ? "Đăng nhập" : "Đăng ký"}
         </PrimaryButton>

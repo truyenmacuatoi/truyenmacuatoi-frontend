@@ -3,7 +3,16 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Quy định cộng đồng" };
 
-const RULES = [
+interface Rule {
+  id: string;
+  label: string;
+  title: string;
+  body: string;
+  items?: string[];
+  note?: string;
+}
+
+const RULES: Rule[] = [
   {
     id: "tinh-chan-thuc",
     label: "Tính chân thực",
@@ -14,19 +23,29 @@ const RULES = [
     id: "bao-ve-nguoi-that",
     label: "Bảo vệ người thật",
     title: "Ẩn danh trước khi xuất bản",
-    body: "Biên tập viên sẽ đổi toàn bộ tên người, địa danh, số nhà, trường học, bệnh viện và chi tiết nhận dạng trước khi đăng. Bản gốc được lưu riêng tư và không công khai.",
+    body: "Người duyệt bài sẽ đổi toàn bộ tên người, địa danh, số nhà, trường học, bệnh viện và chi tiết nhận dạng trước khi đăng. Bản gốc được lưu riêng tư và không công khai.",
   },
   {
-    id: "gioi-han-noi-dung",
-    label: "Giới hạn nội dung",
-    title: "Tôn trọng và chừng mực",
-    body: "Không đăng nội dung máu me quá mức, xúc phạm tôn giáo, tín ngưỡng, người đã khuất, hoặc vu khống cá nhân hay tổ chức.",
+    id: "khong-duoc-dang",
+    label: "Nội dung không được đăng",
+    title: "Kể để rùng mình, không để làm theo",
+    body: "Truyện ma ở đây mang tính giải trí. Những câu chuyện sau sẽ không được đăng, hoặc phải được sửa trước khi đăng:",
+    items: [
+      "Hướng dẫn hay khuyến khích làm bùa chú, gọi hồn, cầu cơ, cúng bái để chữa bệnh hoặc giải hạn.",
+      "Quảng cáo, giới thiệu thầy bói, thầy cúng hay bất kỳ dịch vụ tâm linh nào (kể cả để lại số điện thoại, địa chỉ, trang mạng).",
+      "Mô tả chi tiết, ghê rợn cảnh bạo lực, giết người, tự làm hại bản thân; cổ vũ hoặc hướng dẫn những hành vi đó.",
+      "Xúc phạm tôn giáo, tín ngưỡng, hoặc người đã khuất có thật.",
+      "Nội dung tình dục.",
+      "Miệt thị vùng miền, dân tộc, giới tính hay bất kỳ nhóm người nào.",
+      "Người thật, việc thật có thể nhận ra danh tính; vu khống cá nhân hay tổ chức.",
+    ],
+    note: "Nguyên tắc chung: kể lại một trải nghiệm để người đọc thấy sợ thì được. Nội dung người đọc có thể làm theo, hoặc gây hại cho người thật, thì không.",
   },
   {
     id: "quyen-bien-tap",
     label: "Quyền biên tập",
     title: "Rà soát trước khi đăng",
-    body: "Biên tập viên có quyền chỉnh sửa chính tả, độ dài, trình bày nhưng không thay đổi nội dung chính; truyện có thể bị từ chối.",
+    body: "Người duyệt bài có quyền chỉnh sửa chính tả, độ dài, trình bày nhưng không thay đổi nội dung chính; truyện có thể bị từ chối.",
   },
   {
     id: "ban-quyen",
@@ -38,7 +57,7 @@ const RULES = [
     id: "bao-cao",
     label: "Báo cáo nội dung",
     title: "Phản hồi từ người liên quan",
-    body: "Nếu một câu chuyện ảnh hưởng đến bạn hoặc người thân, hãy liên hệ ban biên tập để chúng tôi xem xét và gỡ bài khi cần.",
+    body: "Nếu một câu chuyện ảnh hưởng đến bạn hoặc người thân, hãy bấm “Báo cáo nội dung” ở cuối bài để chúng tôi xem xét và gỡ bài khi cần.",
   },
 ];
 
@@ -60,7 +79,7 @@ export default function GuidelinesPage() {
         <header className="flex flex-col gap-gutter-md">
           <h1 className="font-display text-display-lg-mobile md:text-display-lg">Quy định cộng đồng</h1>
           <p className="font-body text-body-lg text-on-surface-variant">
-            Nguyên tắc chia sẻ và biên tập nhằm giữ sự tôn trọng cho người kể lẫn người liên quan.
+            Nguyên tắc chia sẻ và biên tập nhằm giữ sự tôn trọng cho người kể lẫn người liên quan. Truyện do bạn đọc gửi, mang tính giải trí; trang không khuyến khích tin theo hay thực hành mê tín.
           </p>
         </header>
 
@@ -71,6 +90,14 @@ export default function GuidelinesPage() {
             </span>
             <h2 className="font-headline text-headline-md">{rule.title}</h2>
             <p className="font-body text-body-md text-on-surface-variant">{rule.body}</p>
+            {rule.items && (
+              <ul className="flex flex-col gap-gutter-xs pl-gutter-md list-disc marker:text-accent font-body text-body-md text-on-surface-variant">
+                {rule.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+            {rule.note && <p className="font-body text-body-md text-on-surface border-l border-accent pl-gutter-md">{rule.note}</p>}
           </section>
         ))}
 

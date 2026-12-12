@@ -31,7 +31,7 @@ export function PrivacyBadge() {
             </button>
           </div>
           <p className="font-body text-body-sm text-on-surface-variant">
-            Tên người, địa danh và các chi tiết có thể nhận dạng trong câu chuyện đã được biên tập viên thay đổi nhằm bảo vệ
+            Tên người, địa danh và các chi tiết có thể nhận dạng trong câu chuyện đã được người duyệt bài thay đổi nhằm bảo vệ
             quyền riêng tư của những người liên quan. Mọi sự trùng hợp là ngẫu nhiên.
           </p>
           <Link href="/quy-dinh#bao-ve-nguoi-that" className="font-label text-label-sm uppercase tracking-widest underline underline-offset-4">

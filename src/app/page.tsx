@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { AuthorAvatar } from "@/components/AuthorAvatar";
 import { StoryList } from "@/components/StoryList";
 import { serverGet } from "@/lib/server-api";
-import { authorOf, coverFor, twoDigits } from "@/lib/format";
+import { coverFor, senderOf, twoDigits } from "@/lib/format";
 import type { Category, PageResponse, StorySummary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -63,9 +62,8 @@ export default async function HomePage({ searchParams }: HomeProps) {
                   </p>
                 )}
                 <div className="flex items-center gap-gutter-xs pt-gutter-xs">
-                  <AuthorAvatar name={authorOf(hero).displayName} />
                   <span className="font-label text-label-md text-on-surface-variant">
-                    Kể bởi @{authorOf(hero).username} · {hero.readingMinutes} phút đọc
+                    Bạn đọc {senderOf(hero)} gửi · {hero.readingMinutes} phút đọc
                   </span>
                 </div>
               </div>

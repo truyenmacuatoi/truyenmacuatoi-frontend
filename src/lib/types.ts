@@ -24,18 +24,9 @@ export interface Category {
   description?: string;
 }
 
+/** The reader who sent a story: only the name they chose to show (no profile, no account handle). */
 export interface StoryAuthor {
-  username: string;
   displayName: string;
-  trustedTeller: boolean;
-}
-
-export interface AuthorProfile {
-  username: string;
-  displayName: string;
-  joinedAt: string;
-  publishedCount: number;
-  trustedTeller: boolean;
 }
 
 export interface StorySummary {

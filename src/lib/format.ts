@@ -60,9 +60,7 @@ export function formatNumber(value: number): string {
   return new Intl.NumberFormat("vi-VN").format(value);
 }
 
-/** The story's author, tolerating a backend that has not been restarted yet and still sends only authorName. */
-export function authorOf(story: { author?: StoryAuthor; authorName?: string }): StoryAuthor & { linkable: boolean } {
-  if (story.author?.username) return { ...story.author, linkable: true };
-  const name = story.author?.displayName || story.authorName || "ẩn danh";
-  return { username: name, displayName: name, trustedTeller: false, linkable: false };
+/** Name of the reader who sent the story, shown as plain text ("Bạn đọc X gửi"). */
+export function senderOf(story: { author?: StoryAuthor; authorName?: string }): string {
+  return story.author?.displayName || story.authorName || "ẩn danh";
 }

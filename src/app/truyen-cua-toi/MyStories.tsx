@@ -97,16 +97,16 @@ export function MyStories() {
                   </p>
                 )}
                 {s.status === "PENDING" && (
-                  <p className="font-body text-body-sm text-on-surface-variant">Ban biên tập đang đọc và chỉnh sửa câu chuyện này.</p>
+                  <p className="font-body text-body-sm text-on-surface-variant">Câu chuyện đang được đọc và chỉnh sửa.</p>
                 )}
                 {s.status === "HIDDEN" && (
                   <p className="font-body text-body-sm text-on-surface-variant">
-                    Bài đã được gỡ khỏi trang sau khi ban biên tập xem xét báo cáo của bạn đọc.
+                    Bài đã được gỡ khỏi trang sau khi xem xét báo cáo của bạn đọc.
                   </p>
                 )}
                 {s.status === "REJECTED" && (
                   <p className="font-body text-body-sm text-error">
-                    Lý do: {s.rejectReason || "Ban biên tập không nêu lý do."}
+                    Lý do: {s.rejectReason || "Không có lý do kèm theo."}
                   </p>
                 )}
               </li>

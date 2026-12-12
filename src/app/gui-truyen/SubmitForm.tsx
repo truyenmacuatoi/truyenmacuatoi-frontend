@@ -19,14 +19,19 @@ interface Picked {
 const CONSENTS = [
   {
     key: "consentEditing",
-    label: "Tôi đồng ý để biên tập viên chỉnh sửa câu chuyện mà không thay đổi nội dung chính.",
+    label: "Tôi đồng ý để người duyệt bài chỉnh sửa câu chuyện mà không thay đổi nội dung chính.",
   },
   {
     key: "consentPrivacy",
     label:
-      "Tôi đồng ý để biên tập viên thay đổi tên người, địa điểm và các chi tiết có thể nhận dạng nhằm bảo vệ những người liên quan.",
+      "Tôi đồng ý để người duyệt bài thay đổi tên người, địa điểm và các chi tiết có thể nhận dạng nhằm bảo vệ những người liên quan.",
   },
-  { key: "consentPublish", label: "Tôi đồng ý chia sẻ câu chuyện này trên truyenmacuaban.io.vn." },
+  { key: "consentPublish", label: "Tôi đồng ý chia sẻ câu chuyện này trên trang." },
+  {
+    key: "consentRules",
+    label:
+      "Câu chuyện không chứa nội dung trái Quy định cộng đồng (không hướng dẫn bùa chú, cúng bái, không quảng cáo dịch vụ tâm linh, không bạo lực ghê rợn, không xúc phạm hay nhắm vào người thật).",
+  },
 ] as const;
 
 type ConsentKey = (typeof CONSENTS)[number]["key"];
@@ -55,6 +60,7 @@ export function SubmitForm() {
     consentEditing: false,
     consentPrivacy: false,
     consentPublish: false,
+    consentRules: false,
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -140,7 +146,7 @@ export function SubmitForm() {
     if (!title.trim()) e.title = "Vui lòng nhập tiêu đề.";
     if (!categoryId) e.categoryId = "Vui lòng chọn chủ đề.";
     if (length < minLength) e.content = `Câu chuyện cần tối thiểu ${minLength} ký tự.`;
-    if (!allConsents) e.consents = "Bạn cần đồng ý cả ba mục trước khi gửi.";
+    if (!allConsents) e.consents = "Bạn cần đồng ý cả bốn mục trước khi gửi.";
     setErrors(e);
     return Object.keys(e).length === 0;
   }
@@ -198,7 +204,7 @@ export function SubmitForm() {
         <PageTitle
           eyebrow="Đã tiếp nhận"
           title={`“${done.title}”`}
-          lead="Cảm ơn bạn đã chia sẻ. Ban biên tập sẽ đọc, đổi tên người và địa điểm để bảo vệ những người liên quan, rồi đăng lên trang. Bạn có thể theo dõi trạng thái trong mục Truyện của tôi."
+          lead="Cảm ơn bạn đã chia sẻ. Chúng tôi sẽ đọc, đổi tên người và địa điểm để bảo vệ những người liên quan, rồi đăng lên trang. Bạn có thể theo dõi trạng thái trong mục Truyện của tôi."
         />
         <div className="flex flex-wrap gap-gutter-md">
           <Link
@@ -215,7 +221,7 @@ export function SubmitForm() {
               setLocation("");
               setContent("");
               setCategoryId("");
-              setConsents({ consentEditing: false, consentPrivacy: false, consentPublish: false });
+              setConsents({ consentEditing: false, consentPrivacy: false, consentPublish: false, consentRules: false });
             }}
             className="min-h-[48px] px-gutter-lg border border-outline font-label text-label-md uppercase tracking-widest rounded-sm hover:border-on-surface-variant"
           >
@@ -233,7 +239,7 @@ export function SubmitForm() {
         title="Kể lại điều bạn đã gặp"
         lead={
           <>
-            Mỗi câu chuyện đều được ban biên tập đọc và chỉnh sửa trước khi đăng. Đọc{" "}
+            Mỗi câu chuyện đều được đọc và chỉnh sửa trước khi đăng. Đọc{" "}
             <Link href="/quy-dinh" className="underline underline-offset-4 text-on-surface">
               quy định cộng đồng
             </Link>{" "}
@@ -249,7 +255,7 @@ export function SubmitForm() {
           }`}
         >
           {blocked
-            ? `Bạn đang có ${quota.pending} truyện chờ duyệt, đạt giới hạn ${quota.limit}. Hãy đợi ban biên tập duyệt bớt rồi gửi tiếp.`
+            ? `Bạn đang có ${quota.pending} truyện chờ duyệt, đạt giới hạn ${quota.limit}. Hãy đợi các truyện đó được duyệt rồi gửi tiếp.`
             : `Bạn còn ${quota.remaining}/${quota.limit} lượt gửi (tính theo số truyện đang chờ duyệt).`}
         </p>
       )}

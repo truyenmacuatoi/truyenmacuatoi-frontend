@@ -3,36 +3,17 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import type { StorySummary } from "@/lib/types";
-import { authorOf, coverFor, timeAgo } from "@/lib/format";
-import { AuthorAvatar, TrustedBadge } from "./AuthorAvatar";
+import { coverFor, senderOf, timeAgo } from "@/lib/format";
 
-/** Avatar, @username, optional badge and "· 3 ngày trước". The name opens the member's profile. */
+/** "Bạn đọc X gửi · 3 ngày trước". Plain text: readers have no public profile. */
 export function AuthorLine({ story, showTime = true }: { story: StorySummary; showTime?: boolean }) {
-  const author = authorOf(story);
-  const name = (
-    <>
-      <AuthorAvatar name={author.displayName} />
-      <span className="font-label text-[12px] leading-4 text-on-surface/85">@{author.username}</span>
-    </>
-  );
   return (
-    <div className="flex flex-wrap items-center gap-1.5 min-h-5">
-      {author.linkable ? (
-        <Link
-          href={`/u/${author.username}`}
-          onClick={(e) => e.stopPropagation()}
-          className="relative z-10 inline-flex items-center gap-1.5 hover:underline underline-offset-2"
-        >
-          {name}
-        </Link>
-      ) : (
-        <span className="inline-flex items-center gap-1.5">{name}</span>
-      )}
-      {author.trustedTeller && <TrustedBadge />}
-      {showTime && story.publishedAt && (
-        <span className="font-label text-[12px] leading-4 text-on-surface-variant">· {timeAgo(story.publishedAt)}</span>
-      )}
-    </div>
+    <p className="font-label text-[12px] leading-4 text-on-surface-variant min-h-5 flex items-center">
+      <span>
+        Bạn đọc <span className="text-on-surface/85">{senderOf(story)}</span> gửi
+        {showTime && story.publishedAt && <> · {timeAgo(story.publishedAt)}</>}
+      </span>
+    </p>
   );
 }
 
