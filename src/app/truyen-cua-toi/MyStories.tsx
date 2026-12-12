@@ -101,7 +101,7 @@ export function MyStories() {
                 )}
                 {s.status === "HIDDEN" && (
                   <p className="font-body text-body-sm text-on-surface-variant">
-                    Bài đã được gỡ khỏi trang sau khi xem xét báo cáo của bạn đọc.
+                    Bài đang tạm gỡ khỏi trang{s.rejectReason ? `. Lý do: ${s.rejectReason}` : "."}
                   </p>
                 )}
                 {s.status === "REJECTED" && (
