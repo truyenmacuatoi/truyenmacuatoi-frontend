@@ -73,3 +73,6 @@ export async function api<T>(path: string, init: RequestInit = {}, retry = true)
 
 export const postJson = <T>(path: string, payload: unknown) =>
   api<T>(path, { method: "POST", body: JSON.stringify(payload) });
+
+export const putJson = <T>(path: string, payload: unknown) =>
+  api<T>(path, { method: "PUT", body: JSON.stringify(payload) });

@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SessionProvider } from "@/lib/session";
 import { TopProgress } from "@/components/Loading";
+import { PenNameGate } from "@/components/PenNameGate";
 import "./globals.css";
 
 // Self-hosted at build time by next/font (no Google Fonts request from the reader's browser).
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col">
         <TopProgress />
         <SessionProvider>
+          <PenNameGate />
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

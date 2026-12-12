@@ -70,6 +70,8 @@ export interface User {
   role: "USER" | "EDITOR" | "ADMIN";
   emailVerified: boolean;
   hasPassword: boolean;
+  /** False until a member who signed up with Google picks a pen name. */
+  penNameSet: boolean;
 }
 
 export interface Quota {

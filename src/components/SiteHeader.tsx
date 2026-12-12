@@ -49,7 +49,7 @@ export function SiteHeader() {
     { href: "/quy-dinh", label: "Quy định cộng đồng" },
     { href: "/gui-truyen", label: "Gửi câu chuyện" },
     { href: "/truyen-cua-toi", label: "Truyện của tôi" },
-    ...(user ? [] : [{ href: "/dang-nhap", label: "Đăng nhập / Đăng ký" }]),
+    ...(user ? [{ href: "/but-danh", label: "Đổi bút danh" }] : [{ href: "/dang-nhap", label: "Đăng nhập / Đăng ký" }]),
   ];
 
   return (
@@ -125,13 +125,16 @@ export function SiteHeader() {
           {user && accountOpen && (
             <div className="absolute right-0 top-full mt-2 w-60 bg-surface-container border border-outline py-gutter-sm z-50">
               <p className="px-gutter-md py-gutter-sm font-label text-label-sm uppercase tracking-widest text-on-surface-variant truncate">
-                @{user.displayName}
+                {user.displayName}
               </p>
               <Link href="/truyen-cua-toi" className="block px-gutter-md py-gutter-sm font-body text-body-sm hover:bg-surface-container-high">
                 Truyện của tôi
               </Link>
               <Link href="/gui-truyen" className="block px-gutter-md py-gutter-sm font-body text-body-sm hover:bg-surface-container-high">
                 Gửi câu chuyện mới
+              </Link>
+              <Link href="/but-danh" className="block px-gutter-md py-gutter-sm font-body text-body-sm hover:bg-surface-container-high">
+                Đổi bút danh
               </Link>
               <button
                 type="button"

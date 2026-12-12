@@ -132,7 +132,7 @@ export function LoginForm() {
         <FormAlert message={message} />
         {mode === "register" && (
           <Field
-            label="Tên hiển thị"
+            label="Bút danh"
             name="displayName"
             autoComplete="nickname"
             value={form.displayName}
