@@ -50,9 +50,8 @@ export function SearchFilters({
           e.preventDefault();
           router.push(filtersHref("/tim-kiem", { ...current, q }));
         }}
-        className="flex items-center bg-surface-container border border-outline rounded-sm pl-gutter-md pr-gutter-xs focus-within:border-on-surface"
+        className="relative flex items-center bg-surface-container border border-outline rounded-sm pl-gutter-md pr-gutter-xs focus-within:border-on-surface transition-colors"
       >
-        <Search size={20} strokeWidth={1.5} className="shrink-0 text-on-surface-variant" aria-hidden="true" />
         <input
           type="search"
           name="q"
@@ -60,15 +59,16 @@ export function SearchFilters({
           autoFocus={autoFocus}
           maxLength={200}
           onChange={(e) => setQ(e.target.value)}
-          aria-label="Tìm truyện theo tựa đề hoặc nội dung"
-          placeholder="Tìm truyện theo tựa đề hoặc nội dung…"
-          className="min-h-[52px] w-full min-w-0 bg-transparent border-0 px-gutter-sm md:px-gutter-md font-body text-body-md md:text-body-lg text-on-surface placeholder:text-on-surface-variant outline-none"
+          aria-label="Tìm truyện"
+          placeholder="Tìm truyện…"
+          className="min-h-[48px] w-full min-w-0 bg-transparent border-0 px-0 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant outline-none"
         />
         <button
           type="submit"
-          className="min-h-10 px-gutter-md md:px-gutter-lg rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase tracking-widest hover:opacity-90 transition-opacity shrink-0"
+          aria-label="Tìm kiếm"
+          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors shrink-0"
         >
-          Tìm
+          <Search size={22} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </form>
 
@@ -85,7 +85,7 @@ export function SearchFilters({
                 className={`min-h-[36px] shrink-0 inline-flex items-center px-gutter-md rounded-full border font-label text-label-sm uppercase tracking-widest transition-colors ${
                   active
                     ? "border-primary bg-surface-container-high text-on-surface"
-                    : "border-outline text-on-surface-variant hover:text-on-surface"
+                    : "border-outline text-on-surface-variant hover:text-on-surface hover:border-on-surface-variant"
                 }`}
               >
                 {c.name}

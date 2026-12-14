@@ -75,8 +75,8 @@ export default async function HomePage({ searchParams }: HomeProps) {
         </section>
       )}
 
-      <div className="border-b border-outline">
-        <div className="max-w-[1120px] mx-auto px-page-margin md:px-gutter-xl py-gutter-lg">
+      <div className="sticky top-20 z-30 border-b border-outline bg-surface">
+        <div className="max-w-[1120px] mx-auto px-page-margin md:px-gutter-xl py-gutter-md">
           <SearchFilters categories={categories ?? []} current={{ category, audio }} base="/" />
         </div>
       </div>
