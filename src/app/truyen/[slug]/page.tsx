@@ -7,6 +7,7 @@ import { EntertainmentNote } from "@/components/EntertainmentNote";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ReaderTools } from "@/components/ReaderTools";
+import { ReadTracker } from "@/components/ReadTracker";
 import { ReportForm } from "@/components/ReportForm";
 import { serverGet } from "@/lib/server-api";
 import { coverFor, formatDate, senderOf } from "@/lib/format";
@@ -110,6 +111,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
           <div dangerouslySetInnerHTML={{ __html: story.contentHtml }} />
         </ReaderTools>
         <ReportForm slug={story.slug} />
+        <ReadTracker slug={story.slug} />
       </div>
 
       {more.length > 0 && (
