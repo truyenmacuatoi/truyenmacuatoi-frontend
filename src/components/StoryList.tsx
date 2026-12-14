@@ -16,10 +16,12 @@ interface StoryListProps {
   morePath: string;
   /** Stories already shown elsewhere (the featured one), left out of later pages. */
   excludeIds?: string[];
+  /** Search words to mark in titles and excerpts. */
+  terms?: string[];
 }
 
 /** Dense one/two-column story list with a quick view and "Xem thêm truyện". */
-export function StoryList({ initial, page, totalPages, morePath, excludeIds = [] }: StoryListProps) {
+export function StoryList({ initial, page, totalPages, morePath, excludeIds = [], terms = [] }: StoryListProps) {
   const [items, setItems] = useState(initial);
   const [loadedPage, setLoadedPage] = useState(page);
   const [loading, setLoading] = useState(false);
@@ -49,7 +51,7 @@ export function StoryList({ initial, page, totalPages, morePath, excludeIds = []
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl">
         {items.map((story) => (
-          <StoryRow key={story.id} story={story} onOpen={setSelected} />
+          <StoryRow key={story.id} story={story} onOpen={setSelected} terms={terms} />
         ))}
       </div>
 

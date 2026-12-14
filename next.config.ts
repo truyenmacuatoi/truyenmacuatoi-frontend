@@ -16,10 +16,15 @@ const nextConfig: NextConfig = {
   // The browser talks only to this site; Next.js forwards API calls and images to the backend,
   // so the login cookies stay first-party.
   async rewrites() {
-    return [
-      { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
-      { source: `${filesPath}/:path*`, destination: `${apiUrl}${filesPath}/:path*` },
-    ];
+    return {
+      beforeFiles: [],
+      afterFiles: [
+        { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
+        { source: `${filesPath}/:path*`, destination: `${apiUrl}${filesPath}/:path*` },
+      ],
+      // A category added later in admin has no cover drawing of its own yet: use the default one.
+      fallback: [{ source: "/covers/:slug.svg", destination: "/covers/default.svg" }],
+    };
   },
 };
 

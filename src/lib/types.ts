@@ -41,11 +41,15 @@ export interface StorySummary {
   coverUrl?: string;
   readingMinutes: number;
   namesChanged: boolean;
+  /** The site has a reading of this story on YouTube ("Có bản đọc"). */
+  hasAudio?: boolean;
   publishedAt?: string;
 }
 
 export interface StoryDetail extends StorySummary {
   contentHtml: string;
+  /** YouTube video id of the site's reading, when there is one. */
+  youtubeVideoId?: string;
 }
 
 export type StoryStatus = "PENDING" | "PUBLISHED" | "REJECTED" | "HIDDEN";

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SearchFilters } from "@/components/SearchFilters";
 import { StoryList } from "@/components/StoryList";
 import { serverGet } from "@/lib/server-api";
 import { coverFor, senderOf, twoDigits } from "@/lib/format";
@@ -7,27 +8,29 @@ import type { Category, PageResponse, StorySummary } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 interface HomeProps {
-  searchParams: Promise<{ category?: string; page?: string }>;
+  searchParams: Promise<{ category?: string; page?: string; audio?: string }>;
 }
 
 export default async function HomePage({ searchParams }: HomeProps) {
-  const { category, page: pageParam } = await searchParams;
+  const { category, page: pageParam, audio: audioParam } = await searchParams;
+  const audio = audioParam === "1" || audioParam === "true";
   const page = Math.max(1, Number(pageParam) || 1);
-  const query = new URLSearchParams({ page: String(page) });
-  if (category) query.set("category", category);
+  const filter = new URLSearchParams();
+  if (category) filter.set("category", category);
+  if (audio) filter.set("audio", "true");
+  const query = new URLSearchParams(filter);
+  query.set("page", String(page));
 
   const [categories, stories] = await Promise.all([
     serverGet<Category[]>("/api/categories"),
     serverGet<PageResponse<StorySummary>>(`/api/stories?${query}`),
   ]);
   const items = stories?.items ?? [];
-  const showHero = !category && page === 1 && items.length > 0;
+  const showHero = !category && !audio && page === 1 && items.length > 0;
   const hero = showHero ? items[0] : null;
   const list = showHero ? items.slice(1) : items;
   const heroIndex = hero ? (categories ?? []).findIndex((c) => c.slug === hero.category.slug) + 1 : 0;
-  const morePath = category ? `/api/stories?category=${encodeURIComponent(category)}` : "/api/stories";
-
-  const filterHref = (slug?: string) => (slug ? `/?category=${slug}` : "/");
+  const morePath = filter.size > 0 ? `/api/stories?${filter}` : "/api/stories";
 
   return (
     <>
@@ -72,36 +75,16 @@ export default async function HomePage({ searchParams }: HomeProps) {
         </section>
       )}
 
-      <section aria-label="Bộ lọc thể loại" className="sticky top-20 z-30 border-b border-outline bg-surface">
-        <div className="relative max-w-[1120px] mx-auto px-page-margin md:px-gutter-xl">
-          <nav aria-label="Lọc theo thể loại" className="flex items-center gap-gutter-xl overflow-x-auto no-scrollbar pr-gutter-xl md:pr-0">
-            {[{ slug: undefined, name: "Mới nhất" }, ...(categories ?? [])].map((c) => {
-              const active = (c.slug ?? null) === (category ?? null);
-              return (
-                <Link
-                  key={c.slug ?? "all"}
-                  href={filterHref(c.slug)}
-                  scroll={false}
-                  aria-current={active ? "page" : undefined}
-                  className={`min-h-[44px] shrink-0 py-gutter-sm border-b-2 font-label text-label-md uppercase tracking-widest transition-colors ${
-                    active
-                      ? "border-primary text-on-surface"
-                      : "border-transparent text-on-surface-variant hover:text-on-surface"
-                  }`}
-                >
-                  {c.name}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-surface via-surface/80 to-transparent md:hidden" />
+      <div className="border-b border-outline">
+        <div className="max-w-[1120px] mx-auto px-page-margin md:px-gutter-xl py-gutter-lg">
+          <SearchFilters categories={categories ?? []} current={{ category, audio }} base="/" />
         </div>
-      </section>
+      </div>
 
       <section aria-label="Danh sách truyện" className="max-w-[1120px] mx-auto px-page-margin md:px-gutter-xl py-gutter-md md:py-gutter-xl">
         {list.length > 0 ? (
           <StoryList
-            key={`${category ?? "all"}-${page}`}
+            key={`${category ?? "all"}-${audio}-${page}`}
             initial={list}
             page={page}
             totalPages={stories?.totalPages ?? 1}
@@ -111,12 +94,14 @@ export default async function HomePage({ searchParams }: HomeProps) {
         ) : (
           !hero && (
             <div className="py-section text-center flex flex-col items-center gap-gutter-md">
-              <p className="font-headline text-headline-md text-on-surface-variant">Chưa có câu chuyện nào trong mục này</p>
+              <p className="font-headline text-headline-md text-on-surface-variant">
+                {audio ? "Chưa có truyện nào có bản đọc trong mục này" : "Chưa có câu chuyện nào trong mục này"}
+              </p>
               <Link
                 href="/"
                 className="min-h-[44px] px-gutter-xl inline-flex items-center border border-outline rounded-sm font-label text-label-md uppercase tracking-widest hover:border-on-surface"
               >
-                Quay lại Mới nhất
+                Xem tất cả truyện
               </Link>
             </div>
           )

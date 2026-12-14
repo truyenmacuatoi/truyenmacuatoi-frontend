@@ -46,6 +46,7 @@ export function SiteHeader() {
 
   const menuItems = [
     { href: "/", label: "Trang chủ" },
+    { href: "/tim-kiem", label: "Tìm truyện" },
     { href: "/quy-dinh", label: "Quy định cộng đồng" },
     { href: "/gui-truyen", label: "Gửi câu chuyện" },
     { href: "/truyen-cua-toi", label: "Truyện của tôi" },

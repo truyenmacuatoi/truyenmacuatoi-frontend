@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { HeadphonesIcon } from "@/components/AudioBadge";
 import { EntertainmentNote } from "@/components/EntertainmentNote";
+import { youtubeEmbedUrl } from "@/lib/youtube";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ReaderTools } from "@/components/ReaderTools";
 import { ReportForm } from "@/components/ReportForm";
@@ -69,17 +71,39 @@ export default async function StoryPage({ params }: StoryPageProps) {
         </header>
       </div>
 
-      <figure className="max-w-5xl mx-auto md:px-gutter-xl mb-section">
-        <div className="relative aspect-[16/9] overflow-hidden bg-surface-container border-y md:border border-outline">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={coverFor(story.coverUrl, story.category.slug)}
-            alt=""
-            className="w-full h-full object-cover grayscale contrast-110 opacity-80"
-          />
-          <div className="film-grain absolute inset-0 pointer-events-none" />
-        </div>
-      </figure>
+      {story.youtubeVideoId ? (
+        <section aria-label="Bản đọc trên kênh YouTube của trang" className="max-w-[780px] mx-auto md:px-gutter-xl mb-section">
+          <figure className="bg-surface-container border-y md:border border-outline md:rounded-sm overflow-hidden">
+            <div className="relative aspect-video w-full bg-surface">
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src={youtubeEmbedUrl(story.youtubeVideoId)}
+                title={`Bản đọc: ${story.title}`}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            </div>
+            <figcaption className="px-gutter-md py-gutter-sm border-t border-outline flex items-center gap-gutter-xs font-body italic text-[13px] text-on-surface-variant">
+              <HeadphonesIcon className="w-4 h-4 text-on-surface" />
+              <span>Bản đọc trên kênh YouTube của trang</span>
+            </figcaption>
+          </figure>
+        </section>
+      ) : (
+        <figure className="max-w-5xl mx-auto md:px-gutter-xl mb-section">
+          <div className="relative aspect-[16/9] overflow-hidden bg-surface-container border-y md:border border-outline">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={coverFor(story.coverUrl, story.category.slug)}
+              alt=""
+              className="w-full h-full object-cover grayscale contrast-110 opacity-80"
+            />
+            <div className="film-grain absolute inset-0 pointer-events-none" />
+          </div>
+        </figure>
+      )}
 
       <div className="max-w-[65ch] mx-auto px-page-margin">
         <ReaderTools minutes={story.readingMinutes}>

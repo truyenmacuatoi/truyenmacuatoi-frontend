@@ -56,6 +56,8 @@ export function SubmitForm() {
   const [location, setLocation] = useState("");
   const [content, setContent] = useState("");
   const [images, setImages] = useState<Picked[]>([]);
+  /** Optional fifth promise: the site owner may adapt the story into video/audio. */
+  const [consentAdaptation, setConsentAdaptation] = useState(false);
   const [consents, setConsents] = useState<Record<ConsentKey, boolean>>({
     consentEditing: false,
     consentPrivacy: false,
@@ -165,6 +167,7 @@ export function SubmitForm() {
       location: location.trim() || null,
       content,
       ...consents,
+      consentAdaptation,
     };
     const body = new FormData();
     body.append("data", new Blob([JSON.stringify(data)], { type: "application/json" }));
@@ -222,6 +225,7 @@ export function SubmitForm() {
               setContent("");
               setCategoryId("");
               setConsents({ consentEditing: false, consentPrivacy: false, consentPublish: false, consentRules: false });
+              setConsentAdaptation(false);
             }}
             className="min-h-[48px] px-gutter-lg border border-outline font-label text-label-md uppercase tracking-widest rounded-sm hover:border-on-surface-variant"
           >
@@ -389,11 +393,29 @@ export function SubmitForm() {
             </label>
           ))}
           {errors.consents && <span className="font-body text-body-sm text-error">{errors.consents}</span>}
+          <label className="flex items-start gap-gutter-sm cursor-pointer min-h-[44px] pt-gutter-sm border-t border-outline/60">
+            <input
+              type="checkbox"
+              checked={consentAdaptation}
+              onChange={(e) => setConsentAdaptation(e.target.checked)}
+              className="mt-1 w-5 h-5 accent-[var(--color-accent)] shrink-0"
+            />
+            <span className="font-body text-body-md text-on-surface-variant">
+              Đồng ý cho chủ trang đọc và chuyển thể truyện thành video/audio, kể cả trên nền tảng có kiếm tiền (không bắt buộc).
+            </span>
+          </label>
         </fieldset>
 
         <Turnstile ref={captchaRef} onToken={setCaptcha} onError={setFormError} />
         <FormAlert message={formError} />
 
+        <p className="font-body text-body-sm text-on-surface-variant">
+          Khi gửi truyện, bạn đồng ý với{" "}
+          <Link href="/chinh-sach-rieng-tu" className="text-on-surface underline underline-offset-4">
+            Chính sách quyền riêng tư
+          </Link>
+          .
+        </p>
         <PrimaryButton type="submit" loading={submitting} disabled={blocked}>
           Gửi câu chuyện
         </PrimaryButton>

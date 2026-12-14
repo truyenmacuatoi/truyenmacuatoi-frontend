@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import type { StorySummary } from "@/lib/types";
 import { coverFor, senderOf, timeAgo } from "@/lib/format";
+import { AudioBadge } from "./AudioBadge";
+import { Highlight } from "./Highlight";
 
 /** "Bạn đọc X gửi · 3 ngày trước". Plain text: readers have no public profile. */
 export function AuthorLine({ story, showTime = true }: { story: StorySummary; showTime?: boolean }) {
@@ -18,7 +20,16 @@ export function AuthorLine({ story, showTime = true }: { story: StorySummary; sh
 }
 
 /** One dense row in the story list. Tapping it opens the quick view; the title still links to the story. */
-export function StoryRow({ story, onOpen }: { story: StorySummary; onOpen: (story: StorySummary) => void }) {
+export function StoryRow({
+  story,
+  onOpen,
+  terms = [],
+}: {
+  story: StorySummary;
+  onOpen: (story: StorySummary) => void;
+  /** Search words to mark in the title and excerpt. */
+  terms?: string[];
+}) {
   const href = `/truyen/${story.slug}`;
   const open = (e: MouseEvent) => {
     // Keep new-tab clicks working as plain links.
@@ -39,16 +50,24 @@ export function StoryRow({ story, onOpen }: { story: StorySummary; onOpen: (stor
               aria-haspopup="dialog"
               className="decoration-on-surface underline-offset-4 group-hover:underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-on-surface"
             >
-              {story.title}
+              <Highlight text={story.title} terms={terms} />
             </Link>
           </h2>
           {story.excerpt && (
             <p className="font-body text-[14px] leading-[22px] text-on-surface-variant line-clamp-2 text-pretty">
-              {story.excerpt}
+              <Highlight text={story.excerpt} terms={terms} />
             </p>
           )}
-          <p className="font-label text-[11px] leading-4 uppercase tracking-[1.5px] text-on-surface-variant">
-            {story.category.name} · {story.readingMinutes} phút đọc
+          <p className="font-label text-[11px] leading-4 uppercase tracking-[1.5px] text-on-surface-variant flex flex-wrap items-center gap-x-gutter-xs gap-y-1">
+            <span>
+              {story.category.name} · {story.readingMinutes} phút đọc
+            </span>
+            {story.hasAudio && (
+              <>
+                <span aria-hidden="true">·</span>
+                <AudioBadge />
+              </>
+            )}
           </p>
         </div>
         <div className="relative shrink-0 w-16 h-16 md:w-[72px] md:h-[72px] mt-gutter-lg rounded-[2px] overflow-hidden bg-surface-container-high">
