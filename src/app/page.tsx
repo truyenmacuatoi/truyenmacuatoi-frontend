@@ -62,7 +62,16 @@ export default async function HomePage({ searchParams }: HomeProps) {
       {!category && !audio && page === 1 && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLd({
+          dangerouslySetInnerHTML={jsonLd([
+            {
+              // Site name and logo Google may show next to search results.
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: absoluteUrl("/"),
+              logo: absoluteUrl("/brand/icon-512.png"),
+            },
+            {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: SITE_NAME,
@@ -74,7 +83,8 @@ export default async function HomePage({ searchParams }: HomeProps) {
               target: { "@type": "EntryPoint", urlTemplate: `${absoluteUrl("/tim-kiem")}?q={search_term_string}` },
               "query-input": "required name=search_term_string",
             },
-          })}
+            },
+          ])}
         />
       )}
       {hero && (
