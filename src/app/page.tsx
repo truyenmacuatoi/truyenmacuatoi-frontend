@@ -1,14 +1,39 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchFilters } from "@/components/SearchFilters";
 import { StoryList } from "@/components/StoryList";
 import { serverGet } from "@/lib/server-api";
 import { coverFor, senderOf, twoDigits } from "@/lib/format";
+import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import type { Category, PageResponse, StorySummary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 interface HomeProps {
   searchParams: Promise<{ category?: string; page?: string; audio?: string }>;
+}
+
+/**
+ * Home and category pages (/?category=slug) are indexed; the "có bản đọc" filter and later pages
+ * point their canonical back to the plain home or category page.
+ */
+export async function generateMetadata({ searchParams }: HomeProps): Promise<Metadata> {
+  const { category } = await searchParams;
+  if (!category) {
+    return { ...pageMetadata({ title: SITE_NAME, path: "/" }), title: { absolute: SITE_NAME } };
+  }
+  const categories = await serverGet<Category[]>("/api/categories").catch(() => null);
+  const current = categories?.find((c) => c.slug === category);
+  if (!current) {
+    return { title: SITE_NAME, alternates: { canonical: "/" }, robots: { index: false } };
+  }
+  return pageMetadata({
+    title: `Truyện ma ${current.name.toLocaleLowerCase("vi-VN")}`,
+    description: current.description
+      ? `${current.description}. Truyện ma có thật do bạn đọc gửi về, mục ${current.name}.`
+      : `Truyện ma có thật do bạn đọc gửi về, mục ${current.name}.`,
+    path: `/?category=${encodeURIComponent(current.slug)}`,
+  });
 }
 
 export default async function HomePage({ searchParams }: HomeProps) {
@@ -34,6 +59,24 @@ export default async function HomePage({ searchParams }: HomeProps) {
 
   return (
     <>
+      {!category && !audio && page === 1 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLd({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: absoluteUrl("/"),
+            description: SITE_DESCRIPTION,
+            inLanguage: "vi",
+            potentialAction: {
+              "@type": "SearchAction",
+              target: { "@type": "EntryPoint", urlTemplate: `${absoluteUrl("/tim-kiem")}?q={search_term_string}` },
+              "query-input": "required name=search_term_string",
+            },
+          })}
+        />
+      )}
       {hero && (
         <section aria-label="Truyện nổi bật" className="relative w-full border-b border-outline overflow-hidden">
           <Link

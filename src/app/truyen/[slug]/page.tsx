@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { ArrowLeft } from "lucide-react";
 import { HeadphonesIcon } from "@/components/AudioBadge";
 import { EntertainmentNote } from "@/components/EntertainmentNote";
@@ -11,6 +12,7 @@ import { ReadTracker } from "@/components/ReadTracker";
 import { ReportForm } from "@/components/ReportForm";
 import { serverGet } from "@/lib/server-api";
 import { coverFor, formatDate, senderOf } from "@/lib/format";
+import { SITE_NAME, absoluteUrl, clip, jsonLd, pageMetadata } from "@/lib/seo";
 import type { PageResponse, StoryDetail, StorySummary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -19,15 +21,30 @@ interface StoryPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// One backend call per request, shared by generateMetadata and the page.
+const getStory = cache((slug: string) => serverGet<StoryDetail>(`/api/stories/${encodeURIComponent(slug)}`));
+
 export async function generateMetadata({ params }: StoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const story = await serverGet<StoryDetail>(`/api/stories/${encodeURIComponent(slug)}`);
-  return story ? { title: story.title, description: story.excerpt } : { title: "Không tìm thấy" };
+  const story = await getStory(slug);
+  if (!story) {
+    return { title: "Không tìm thấy", robots: { index: false } };
+  }
+  return pageMetadata({
+    title: story.title,
+    description: clip(story.excerpt),
+    path: `/truyen/${story.slug}`,
+    type: "article",
+    // Category drawings are SVG, which share previews do not show: keep the site's default image then.
+    image: story.coverUrl,
+    publishedTime: story.publishedAt,
+    section: story.category.name,
+  });
 }
 
 export default async function StoryPage({ params }: StoryPageProps) {
   const { slug } = await params;
-  const story = await serverGet<StoryDetail>(`/api/stories/${encodeURIComponent(slug)}`);
+  const story = await getStory(slug);
   if (!story) {
     notFound();
   }
@@ -36,8 +53,46 @@ export default async function StoryPage({ params }: StoryPageProps) {
   );
   const more = (related?.items ?? []).filter((s) => s.id !== story.id).slice(0, 3);
 
+  const url = absoluteUrl(`/truyen/${story.slug}`);
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: story.title,
+      description: clip(story.excerpt),
+      url,
+      mainEntityOfPage: url,
+      inLanguage: "vi",
+      articleSection: story.category.name,
+      datePublished: story.publishedAt,
+      image: story.coverUrl ? [absoluteUrl(story.coverUrl)] : [absoluteUrl("/opengraph-image.png")],
+      author: { "@type": "Person", name: senderOf(story) },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: absoluteUrl("/"),
+        logo: { "@type": "ImageObject", url: absoluteUrl("/brand/icon-512.png") },
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Trang chủ", item: absoluteUrl("/") },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: story.category.name,
+          item: absoluteUrl(`/?category=${encodeURIComponent(story.category.slug)}`),
+        },
+        { "@type": "ListItem", position: 3, name: story.title, item: url },
+      ],
+    },
+  ];
+
   return (
     <article className="pb-section">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <div className="max-w-3xl mx-auto px-page-margin md:px-gutter-xl pt-gutter-xl">
         <Link
           href="/"

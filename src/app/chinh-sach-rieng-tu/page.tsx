@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Chính sách quyền riêng tư" };
+export const metadata: Metadata = pageMetadata({
+  title: "Chính sách quyền riêng tư",
+  description: "Trang thu thập dữ liệu gì, dùng để làm gì, những gì được hiển thị công khai, thời gian lưu trữ và quyền của bạn với dữ liệu của mình.",
+  path: "/chinh-sach-rieng-tu",
+});
 
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 

@@ -14,7 +14,7 @@ interface SearchProps {
 
 export async function generateMetadata({ searchParams }: SearchProps): Promise<Metadata> {
   const { q } = await searchParams;
-  return { title: q ? `Tìm “${q.trim()}”` : "Tìm truyện", robots: { index: false } };
+  return { title: q ? `Tìm “${q.trim()}”` : "Tìm truyện", robots: { index: false, follow: true } };
 }
 
 /** Search results (design: k_t_qu_t_m_ki_m): accents optional, filtered by category and "có bản đọc". */

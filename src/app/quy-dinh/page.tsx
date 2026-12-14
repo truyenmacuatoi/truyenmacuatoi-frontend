@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Quy định cộng đồng" };
+export const metadata: Metadata = pageMetadata({
+  title: "Quy định cộng đồng",
+  description: "Quy định khi gửi truyện: trải nghiệm có thật, ẩn danh trước khi xuất bản, rà soát trước khi đăng, quyền của tác giả và phản hồi từ người liên quan.",
+  path: "/quy-dinh",
+});
 
 interface Rule {
   id: string;
